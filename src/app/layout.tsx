@@ -20,7 +20,11 @@ const geistMono = localFont({
 
 export const metadata: Metadata = {
   title: "Socially",
-  description: "Social tweet",
+  description:
+    "A community-driven platform for tweeting messages. Post messages to get help, to share information, and collaborate with friends and families  around the world. Tweet with text or images what's on your mind.",
+  icons: {
+    icon: "/images/site-logo.svg",
+  },
 };
 
 export default function RootLayout({

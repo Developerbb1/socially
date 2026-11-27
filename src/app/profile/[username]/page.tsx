@@ -1,32 +1,33 @@
-import {
-  getProfileByUsername,
-  getUserLikedPosts,
-  getUserPosts,
-  isFollowing,
-} from "@/actions/profile.action";
+import { getProfileByUsername, getUserLikedPosts, getUserPosts, isFollowing } from "@/actions/profile.action";
 import ProfilePageClient from "@/components/ProfilePageClient";
 import { notFound } from "next/navigation";
-import React from "react";
 
-export async function generateMetadata({
-  params,
-}: {
-  params: { username: string };
-}) {
-  const user = await getProfileByUsername(params.username);
-  //@ts-ignore
-  if (!user) return;
+type ProfilePageProps = {
+  params: Promise<{
+    username: string;
+  }>;
+};
+
+export async function generateMetadata({ params }: ProfilePageProps) {
+  const { username } = await params;
+  const user = await getProfileByUsername(username);
+
+  if (!user) {
+    return {
+      title: "Profile not found",
+    };
+  }
 
   return {
-    title: `${user.name ?? user.username}`,
+    title: user.name ?? user.username,
     description: user.bio || `Check out ${user.username}'s profile.`,
   };
 }
 
-const ProfilePage = async ({ params }: { params: { username: string } }) => {
-  //await new Promise((resolve) => setTimeout(resolve, 3000)); // this will show the loading page for 3 sec
+const ProfilePage = async ({ params }: ProfilePageProps) => {
+  const { username } = await params;
 
-  const user = await getProfileByUsername(params.username);
+  const user = await getProfileByUsername(username);
 
   if (!user) notFound();
 
@@ -41,8 +42,7 @@ const ProfilePage = async ({ params }: { params: { username: string } }) => {
       user={user}
       posts={posts}
       likedPosts={likedPosts}
-      //@ts-ignore
-      isFollowing={isCurrentUserFollowing}
+      isFollowing={isCurrentUserFollowing ?? false}
     />
   );
 };

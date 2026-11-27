@@ -37,14 +37,9 @@ export default function RootLayout({
       <html lang="en">
         <body
           //className={`${geistSans.variable} ${geistMono.variable} antialiased bg-gradient-to-r from-purple-300 via-slate-300 to-purple-300 ...  text-purple-950 dark:text-white`}
-          className={`${geistSans.variable} ${geistMono.variable} antialiased text-purple-950 dark:text-white`}
+          className={` ${geistSans.variable} ${geistMono.variable} antialiased  text-purple-950 dark:text-white bg-purple-200 `}
         >
-          <ThemeProvider
-            attribute="class"
-            defaultTheme="system"
-            enableSystem
-            disableTransitionOnChange
-          >
+          <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
             <div className="min-h-screen">
               <Navbar />
               <main className="py-8 ">
